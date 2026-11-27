@@ -1,0 +1,27 @@
+{
+  "loudness_pass_start": {
+    "prefix": "loudness_pass_start",
+    "body": "loudness_pass_start()",
+    "description": "Loudness Pass \u00b7 Require a measured peak from a first pass before applying a bounded mastering target."
+  },
+  "loudness_pass_step": {
+    "prefix": "loudness_pass_step",
+    "body": "loudness_pass_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Loudness Pass \u00b7 Require a measured peak from a first pass before applying a bounded mastering target."
+  },
+  "loudness_pass_command": {
+    "prefix": "loudness_pass_command",
+    "body": "loudness_pass_command(${1:snapshot})",
+    "description": "Loudness Pass \u00b7 Require a measured peak from a first pass before applying a bounded mastering target."
+  },
+  "loudness_pass_replay": {
+    "prefix": "loudness_pass_replay",
+    "body": "loudness_pass_replay(${1:events}, ${2:values})",
+    "description": "Loudness Pass \u00b7 Require a measured peak from a first pass before applying a bounded mastering target."
+  },
+  "Import loudness_pass": {
+    "prefix": "use_loudness_pass",
+    "body": "use vendor::loudness_pass::loudness_pass;",
+    "description": "Import the installed Loudness Pass module"
+  }
+}

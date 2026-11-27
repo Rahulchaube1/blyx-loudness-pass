@@ -1,0 +1,40 @@
+use std::cli;
+use vendor::loudness_pass::loudness_pass;
+
+fn main() {
+    let mut state = loudness_pass_start();
+    state = loudness_pass_step(state, "scan", 0.0);
+    println!(loudness_pass_command(state));
+    state = loudness_pass_step(state, "peak", 80.0);
+    println!(loudness_pass_command(state));
+    state = loudness_pass_step(state, "peak", 60.0);
+    println!(loudness_pass_command(state));
+    state = loudness_pass_step(state, "finish", 0.0);
+    println!(loudness_pass_command(state));
+    state = loudness_pass_step(state, "target", 65.0);
+    println!(loudness_pass_command(state));
+    state = loudness_pass_step(state, "render", 0.0);
+    println!(loudness_pass_command(state));
+    println!(len(loudness_pass_step([], "bad", 0.0)));
+    println!(loudness_pass_command(loudness_pass_step(loudness_pass_start(), "unrecognized", 0.0)));
+    println!(len(loudness_pass_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "scan");
+    events = args_push(events, "peak");
+    events = args_push(events, "finish");
+    events = args_push(events, "target");
+    events = args_push(events, "render");
+    println!(loudness_pass_command(loudness_pass_replay(events, [0, 80, 0, 65, 0])));
+    let branch_0 = loudness_pass_step([0, 0, 0], "scan", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && loudness_pass_command(branch_0) == "analyze_peaks");
+    let branch_1 = loudness_pass_step([1, 0, 0], "peak", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && loudness_pass_command(branch_1) == "remember_peak");
+    let branch_2 = loudness_pass_step([1, 1, 0], "finish", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && loudness_pass_command(branch_2) == "request_target");
+    let branch_3 = loudness_pass_step([2, 0, 0], "target", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && loudness_pass_command(branch_3) == "attenuate_by");
+    let branch_4 = loudness_pass_step([2, 0, 0], "target", 1.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 1.0 && loudness_pass_command(branch_4) == "boost_by");
+    let branch_5 = loudness_pass_step([3, 0, 0], "render", 0.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && loudness_pass_command(branch_5) == "write_master");
+}
