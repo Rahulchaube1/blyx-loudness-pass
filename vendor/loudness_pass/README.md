@@ -2,7 +2,9 @@
 
 Require a measured peak from a first pass before applying a bounded mastering target.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Egyptian vulture.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- scan 0 peak 80 finish 0 target 65 render 0
 ## Try the published project
 
 ```sh
-nest demo loudness_pass@0.1.1
+nest demo loudness_pass@0.1.2
 blyxc native-run loudness_pass-demo/main.blyx
 ```
 
-Install with `nest add loudness_pass@0.1.1` and import `vendor::loudness_pass::loudness_pass`.
+Install with `nest add loudness_pass@0.1.2` and import `vendor::loudness_pass::loudness_pass`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

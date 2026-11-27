@@ -2,7 +2,7 @@
   "name": "blyx-loudness-pass",
   "displayName": "Loudness Pass for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Require a measured peak from a first pass before applying a bounded mastering target.",
   "license": "MIT",
   "engines": {
