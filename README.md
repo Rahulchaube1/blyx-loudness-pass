@@ -8,6 +8,9 @@ Audio, images and video · framework · 0.1.2
 
 Framework bird: Egyptian vulture.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-loudness-pass](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-loudness-pass.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-loudness-pass)
+
 ## Drive the workflow
 
 Start with `loudness_pass_start()`. For each event call `loudness_pass_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `loudness_pass_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
