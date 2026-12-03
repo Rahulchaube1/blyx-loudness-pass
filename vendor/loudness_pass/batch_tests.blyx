@@ -1,0 +1,23 @@
+use std::cli;
+use loudness_pass;
+use batch;
+
+fn main() {
+    let first = loudness_pass_replay_chunk(loudness_pass_start(), args_push(args_push(args_new(), "scan"), "unrecognized"), [0.0, 0]);
+    let checkpoint = loudness_pass_resume(first);
+    let tail = loudness_pass_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "peak"), "finish"), "target"), "render"), [80.0, 0.0, 65.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || loudness_pass_command(checkpoint) != "analyze_peaks" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = loudness_pass_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "scan"), "peak"), "finish"), "target"), "render"), [0.0, 80.0, 0.0, 65.0, 0.0]);
+    let recovered = loudness_pass_resume(tail);
+    if len(recovered) != 3 || loudness_pass_command(recovered) != "write_master" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = loudness_pass_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || loudness_pass_command(loudness_pass_resume(empty)) != "analyze_peaks" { process_exit(5); }
+    if at(loudness_pass_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(loudness_pass_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(loudness_pass_resume([0, 0, -1, 0, 0])) != 0 || len(loudness_pass_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = loudness_pass_replay_chunk(loudness_pass_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
