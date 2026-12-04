@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use loudness_pass;
+
+fn main() {
+    let initial = loudness_pass_cursor();
+    let first = loudness_pass_replay_window(initial, 0, args_push(args_new(), "scan"), [0.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "scan"), "peak"), "finish"), "target"), "render");
+    let values = [0.0, 80.0, 0.0, 65.0, 0.0];
+    let finished = loudness_pass_replay_window(first, 0, remaining, values);
+    let repeated = loudness_pass_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(loudness_pass_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
